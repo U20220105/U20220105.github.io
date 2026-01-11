@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>WWE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: arial, helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #141414;
+            color: #ffffff;
+        }
+
+        /* header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #000000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: #e50914;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        header input {
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: none;
+            width: 220px;
+        }
+
+        .btn-cerrar {
+            background-color: transparent;
+            border: 1px solid #e50914;
+            color: #e50914;
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cerrar:hover {
+            background-color: #e50914;
+            color: #ffffff;
+        }
+
+        /* menu */
+        nav {
+            display: flex;
+            gap: 25px;
+            padding: 15px 40px;
+            background-color: #111;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #e50914;
+        }
+
+        /* secciones */
+        section {
+            padding: 25px 40px;
+        }
+
+        section h2 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .fila {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+        }
+
+        .fila::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .fila::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        /* cards */
+        .card {
+            position: relative;
+            min-width: 190px;
+            height: 280px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card:hover {
+            transform: scale(1.15);
+            z-index: 10;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 15px;
+        }
+
+        .card:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay h3 {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .overlay button {
+            background-color: #e50914;
+            border: none;
+            color: #fff;
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        #noResultados {
+            display: none;
+            padding: 20px 40px;
+            color: #aaa;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 onclick="window.location.href='inicio.html'">INICIO</h1>
+
+    <div class="header-right">
+        <input type="text" id="buscador" placeholder="buscar">
+        <button class="btn-cerrar" onclick="cerrarSesion()">cerrar sesión</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#">inicio</a>
+    <a href="#">series</a>
+    <a href="#">películas</a>
+    <a href="#">documentales</a>
+</nav>
+
+<section>
+    <h2>Los 4 Grandes</h2>
+    <div class="fila">
+
+        <div class="card" onclick="verContenido(1)">
+            <img src="PNJ/Wrestlemania 40.jpg">
+            <div class="overlay">
+                <h3> Wrestlemania </h3>
+                <button>ver ahora</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="verContenido(2)">
+            <img src="PNJ/Royal Rumble 2024.jpg">
+            <div class="overlay">
+                <h3>Royal Rumble </h3>
+                <button>ver ahora</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="verContenido(3)">
+            <img src="PNJ/SummerSlam 2024.jpg">
+            <div class="overlay">
+                <h3> Summerslam </h3>
+                <button>ver ahora</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="verContenido(4)">
+            <img src="PNJ/SS 2024.jpg">
+            <div class="overlay">
+                <h3> Survivor Series </h3>
+                <button>ver ahora</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>wrestlemania</h2>
+    <div class="fila">
+
+        <!-- wrestlemania 1 - 9 -->
+        <div class="card" onclick="verContenido(101)">
+            <img src="PNJ/Wrestlemania 1.jpg">
+            <div class="overlay"><h3>wrestlemania 1</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(102)">
+            <img src="PNJ/Wrestlemania 2.jpg">
+            <div class="overlay"><h3>wrestlemania 2</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(103)">
+            <img src="PNJ/Wrestlemania 3.jpg">
+            <div class="overlay"><h3>wrestlemania 3</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(104)">
+            <img src="PNJ/Wrestlemania 4.jpg">
+            <div class="overlay"><h3>wrestlemania 4</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(105)">
+            <img src="PNJ/Wrestlemania 5.jpg">
+            <div class="overlay"><h3>wrestlemania 5</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(106)">
+            <img src="PNJ/Wrestlemania 6.jpg">
+            <div class="overlay"><h3>wrestlemania 6</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(107)">
+            <img src="PNJ/Wrestlemania 7.jpg">
+            <div class="overlay"><h3>wrestlemania 7</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(108)">
+            <img src="PNJ/Wrestlemania 8.jpg">
+            <div class="overlay"><h3>wrestlemania 8</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(109)">
+            <img src="PNJ/Wrestlemania 9.jpg">
+            <div class="overlay"><h3>wrestlemania 9</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- wrestlemania 10 - 19 -->
+        <div class="card" onclick="verContenido(110)">
+            <img src="PNJ/Wrestlemania 10.jpg">
+            <div class="overlay"><h3>wrestlemania 10</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(111)">
+            <img src="PNJ/Wrestlemania 11.jpg">
+            <div class="overlay"><h3>wrestlemania 11</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(112)">
+            <img src="PNJ/Wrestlemania 12.jpg">
+            <div class="overlay"><h3>wrestlemania 12</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(113)">
+            <img src="PNJ/Wrestlemania 13.jpg">
+            <div class="overlay"><h3>wrestlemania 13</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(114)">
+            <img src="PNJ/Wrestlemania 14.jpg">
+            <div class="overlay"><h3>wrestlemania 14</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(115)">
+            <img src="PNJ/Wrestlemania 15.jpg">
+            <div class="overlay"><h3>wrestlemania 15</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(116)">
+            <img src="PNJ/Wrestlemania 16.jpg">
+            <div class="overlay"><h3>wrestlemania 16</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(117)">
+            <img src="PNJ/Wrestlemania 17.jpg">
+            <div class="overlay"><h3>wrestlemania 17</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(118)">
+            <img src="PNJ/Wrestlemania 18.jpg">
+            <div class="overlay"><h3>wrestlemania 18</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(119)">
+            <img src="PNJ/Wrestlemania 19.jpg">
+            <div class="overlay"><h3>wrestlemania 19</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- wrestlemania 20 - 29 -->
+        <div class="card" onclick="verContenido(120)">
+            <img src="PNJ/Wrestlemania 20.jpg">
+            <div class="overlay"><h3>wrestlemania 20</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(121)">
+            <img src="PNJ/Wrestlemania 21.jpg">
+            <div class="overlay"><h3>wrestlemania 21</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(122)">
+            <img src="PNJ/Wrestlemania 22.png">
+            <div class="overlay"><h3>wrestlemania 22</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(123)">
+            <img src="PNJ/Wrestlemania 23.jpg">
+            <div class="overlay"><h3>wrestlemania 23</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(124)">
+            <img src="PNJ/Wrestlemania 24.jpg">
+            <div class="overlay"><h3>wrestlemania 24</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(125)">
+            <img src="PNJ/Wrestlemania 25.jpg">
+            <div class="overlay"><h3>wrestlemania 25</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(126)">
+            <img src="PNJ/Wrestlemania 26.jpg">
+            <div class="overlay"><h3>wrestlemania 26</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(127)">
+            <img src="PNJ/Wrestlemania 27.png">
+            <div class="overlay"><h3>wrestlemania 27</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(128)">
+            <img src="PNJ/Wrestlemania 28.jpg">
+            <div class="overlay"><h3>wrestlemania 28</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(129)">
+            <img src="PNJ/Wrestlemania 29.jpg">
+            <div class="overlay"><h3>wrestlemania 29</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- wrestlemania 30 - 41 -->
+        <div class="card" onclick="verContenido(130)">
+            <img src="PNJ/Wrestlemania 30.jpg">
+            <div class="overlay"><h3>wrestlemania 30</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(131)">
+            <img src="PNJ/Wrestlemania 31.jpg">
+            <div class="overlay"><h3>wrestlemania 31</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(132)">
+            <img src="PNJ/Wrestlemania 32.jpg">
+            <div class="overlay"><h3>wrestlemania 32</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(133)">
+            <img src="PNJ/Wrestlemania 33.jpg">
+            <div class="overlay"><h3>wrestlemania 33</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(134)">
+            <img src="PNJ/Wrestlemania 34.jpg">
+            <div class="overlay"><h3>wrestlemania 34</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="verContenido(135)">
+            <img src="PNJ/Wrestlemania 35.jpg">
+            <div class="overlay"><h3>wrestlemania 35</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- WM36 -->
+        <div class="card" onclick="seleccionarEvento('WM36-N1')">
+            <img src="PNJ/Wrestlemania 36.jpg">
+            <div class="overlay"><h3>Wrestlemania 36 Noche 1</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="seleccionarEvento('WM36-N2')">
+            <img src="PNJ/Wrestlemania 36.jpg">
+            <div class="overlay"><h3>Wrestlemania 36 Noche 2</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- WM37 -->
+        <div class="card" onclick="seleccionarEvento('WM37-N1')">
+            <img src="PNJ/Wrestlemania 37.jpg">
+            <div class="overlay"><h3>Wrestlemania 37 Noche 1</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="seleccionarEvento('WM37-N2')">
+            <img src="PNJ/Wrestlemania 37.jpg">
+            <div class="overlay"><h3>Wrestlemania 37 Noche 2</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- WM38 -->
+        <div class="card" onclick="seleccionarEvento('WM38-N1')">
+            <img src="PNJ/Wrestlemania 38.jpg">
+            <div class="overlay"><h3>Wrestlemania 38 Noche 1</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="seleccionarEvento('WM38-N2')">
+            <img src="PNJ/Wrestlemania 38.jpg">
+            <div class="overlay"><h3>Wrestlemania 38 Noche 2</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- WM39 -->
+        <div class="card" onclick="seleccionarEvento('WM39-N1')">
+            <img src="PNJ/Wrestlemania 39.jpg">
+            <div class="overlay"><h3>Wrestlemania 39 Noche 1</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="seleccionarEvento('WM39-N2')">
+            <img src="PNJ/Wrestlemania 39.jpg">
+            <div class="overlay"><h3>Wrestlemania 39 Noche 2</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- WM40 -->
+        <div class="card" onclick="seleccionarEvento('WM40-N1')">
+            <img src="PNJ/Wrestlemania 40.jpg">
+            <div class="overlay"><h3>Wrestlemania 40 Noche 1</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="seleccionarEvento('WM40-N2')">
+            <img src="PNJ/Wrestlemania 40.jpg">
+            <div class="overlay"><h3>Wrestlemania 40 Noche 2</h3><button>ver ahora</button></div>
+        </div>
+
+        <!-- WM41 -->
+        <div class="card" onclick="seleccionarEvento('WM41-N1')">
+            <img src="PNJ/Wrestlemania 41.jpg">
+            <div class="overlay"><h3>Wrestlemania 41 Noche 1</h3><button>ver ahora</button></div>
+        </div>
+
+        <div class="card" onclick="seleccionarEvento('WM41-N2')">
+            <img src="PNJ/Wrestlemania 41.jpg">
+            <div class="overlay"><h3>Wrestlemania 41 Noche 2</h3><button>ver ahora</button></div>
+        </div>
+
+
+    </div>
+</section>
+
+
+<section>
+    <h2>más vistos</h2>
+    <div class="fila" id="filaMasVistos">
+        <!-- ejemplo de cards más vistos -->
+        <div class="card" onclick="verContenido(1)">
+            <img src="PNJ/Wrestlemania 40.jpg">
+            <div class="overlay">
+                <h3> Wrestlemania 40 </h3>
+                <button>ver ahora</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="verContenido(2)">
+            <img src="PNJ/Royal Rumble 2024.jpg">
+            <div class="overlay">
+                <h3> Royal Rumble </h3>
+                <button>ver ahora</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="verContenido(3)">
+            <img src="PNJ/SummerSlam 2024.jpg">
+            <div class="overlay">
+                <h3> SummerSlam </h3>
+                <button>ver ahora</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="verContenido(4)">
+            <img src="PNJ/SS 2024.jpg">
+            <div class="overlay">
+                <h3> Survivor Series </h3>
+                <button>ver ahora</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<p id="noResultados">contenido no encontrado</p>
+
+<script>
+const usuarioRegistrado = true;
+let eventoSeleccionado = null;
+
+if (!usuarioRegistrado) {
+    window.location.href = "login.html";
+}
+
+/* ===== MAPA DE PÁGINAS POR EVENTO ===== */
+const paginas = {
+    // anteriores
+    "WM1": "WM1.html",
+    "WM2": "WM2.html",
+    "WM3": "WM3.html",
+    "WM4": "WM4.html",
+    "WM5": "WM5.html",
+    "WM6": "WM6.html",
+    "WM7": "WM7.html",
+    "WM8": "WM8.html",
+    "WM9": "WM9.html",
+    "WM10": "WM10.html",
+    "WM11": "WM11.html",
+    "WM12": "WM12.html",
+    "WM13": "WM13.html",
+    "WM14": "WM14.html",
+    "WM15": "WM15.html",
+    "WM16": "WM16.html",
+    "WM17": "WM17.html",
+    "WM18": "WM18.html",
+    "WM19": "WM19.html",
+    "WM20": "WM20.html",
+    "WM21": "WM21.html",
+    "WM22": "WM22.html",
+    "WM23": "WM23.html",
+    "WM24": "WM24.html",
+    "WM25": "WM25.html",
+    "WM26": "WM26.html",
+    "WM27": "WM27.html",
+    "WM28": "WM28.html",
+    "WM29": "WM29.html",
+    "WM30": "WM30.html",
+    "WM31": "WM31.html",
+    "WM32": "WM32.html",
+    "WM33": "WM33.html",
+    "WM34": "WM34.html",
+    "WM35": "WM35.html",
+
+    // WM35 hasta WM41 con 2 noches,
+    "WM36-N1": "WM36-N1.html",
+    "WM36-N2": "WM36-N2.html",
+    "WM37-N1": "WM37-N1.html",
+    "WM37-N2": "WM37-N2.html",
+    "WM38-N1": "WM38-N1.html",
+    "WM38-N2": "WM38-N2.html",
+    "WM39-N1": "WM39-N1.html",
+    "WM39-N2": "WM39-N2.html",
+    "WM40-N1": "WM40-N1.html",
+    "WM40-N2": "WM40-N2.html",
+    "WM41-N1": "WM41-N1.html",
+    "WM41-N2": "WM41-N2.html"
+};
+
+/* ===== FUNCIONES ===== */
+function seleccionarEvento(evento) {
+    eventoSeleccionado = evento;
+    reproducir();
+}
+
+function reproducir() {
+    if (eventoSeleccionado && paginas[eventoSeleccionado]) {
+        window.location.href = paginas[eventoSeleccionado];
+    } else {
+        // fallback por si no encuentra
+        alert("página no encontrada para este evento");
+    }
+}
+
+function cerrarSesion() {
+    window.location.href = "login.html";
+}
+
+function volver() {
+    window.history.back();
+}
+
+
+function cerrarSesion() {
+    // redirige automáticamente al registro de usuario
+    window.location.href = "registro.html"; // cambia al nombre correcto de tu archivo
+}
+
+</script>
+
+</body>
+</html>

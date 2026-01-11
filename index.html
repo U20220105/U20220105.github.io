@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            width: 100%;
+            max-width: 400px;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1E3C72;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1E3C72;
+            box-shadow: 0 0 5px rgba(30, 60, 114, 0.4);
+        }
+
+        .terms {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .terms input {
+            margin-right: 10px;
+            accent-color: #1E3C72;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #1E3C72;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #2A5298;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        #respuesta {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #D32F2F;
+            min-height: 20px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .footer a {
+            color: #1E3C72;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Crear Cuenta</h2>
+
+    <form onsubmit="registrar(event)">
+        <label for="usuario">Nombre de usuario</label>
+        <input type="text" id="usuario" placeholder="Tu nombre de usuario">
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" placeholder="ejemplo@correo.com">
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" placeholder="********">
+
+        <label for="password2">Confirmar contraseña</label>
+        <input type="password" id="password2" placeholder="********">
+
+        <div class="terms">
+            <input type="checkbox" id="terminos">
+            <label for="terminos">Acepto los <a href="#">términos y condiciones</a></label>
+        </div>
+
+        <button type="submit">Registrarse</button>
+    </form>
+
+    <p id="respuesta"></p>
+
+    <div class="footer">
+        ¿Ya tienes una cuenta? <a href="login.html">Inicia sesión</a>
+    </div>
+</div>
+
+<script>
+function registrar(e) {
+    e.preventDefault();
+
+    const usuario = document.getElementById("usuario").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const password2 = document.getElementById("password2").value;
+    const terminos = document.getElementById("terminos").checked;
+    const respuesta = document.getElementById("respuesta");
+
+    respuesta.style.color = "#D32F2F";
+
+    if (!usuario || !email || !password || !password2) {
+        respuesta.innerText = "todos los campos son obligatorios.";
+        return;
+    }
+
+    if (password !== password2) {
+        respuesta.innerText = "las contraseñas no coinciden.";
+        return;
+    }
+
+    if (!terminos) {
+        respuesta.innerText = "debes aceptar los términos y condiciones.";
+        return;
+    }
+
+    fetch("/registro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ usuario, email, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.exito) {
+            respuesta.style.color = "green";
+            respuesta.innerText = "registro exitoso, redirigiendo...";
+            setTimeout(() => {
+                window.location.href = "Registro_completo.html";
+            }, 1200);
+        } else {
+            respuesta.innerText = data.mensaje || "error en el registro.";
+        }
+    })
+    .catch(() => {
+        respuesta.innerText = "error de conexión con el servidor.";
+    });
+}
+</script>
+
+</body>
+</html>

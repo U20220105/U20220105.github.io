@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>iniciar sesión</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            width: 100%;
+            max-width: 360px;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1E3C72;
+            letter-spacing: 1px;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1E3C72;
+            box-shadow: 0 0 5px rgba(30, 60, 114, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #1E3C72;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2A5298;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        #mensaje {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .footer a {
+            color: #1E3C72;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>iniciar sesión</h2>
+
+    <form onsubmit="login(event)">
+        <label for="usuario">usuario</label>
+        <input type="text" id="usuario" placeholder="tu usuario">
+
+        <label for="password">contraseña</label>
+        <input type="password" id="password" placeholder="********">
+
+        <button type="submit">entrar</button>
+    </form>
+
+    <p id="mensaje"></p>
+
+    <div class="footer">
+        ¿no tienes cuenta? <a href="index.html">regístrate</a>
+    </div>
+</div>
+
+<script>
+function login(e) {
+    e.preventDefault();
+
+    const usuario = document.getElementById("usuario").value.trim();
+    const password = document.getElementById("password").value;
+    const mensaje = document.getElementById("mensaje");
+
+    mensaje.style.color = "#D32F2F";
+
+    if (!usuario || !password) {
+        mensaje.innerText = "todos los campos son obligatorios";
+        return;
+    }
+
+    fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ usuario, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.exito) {
+            // ✅ redirige a inicio.html
+            window.location.href = "inicio.html";
+        } else {
+            mensaje.innerText = data.mensaje;
+        }
+    })
+    .catch(() => {
+        mensaje.innerText = "error de conexión con el servidor";
+    });
+}
+</script>
+
+</body>
+</html>

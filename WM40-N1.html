@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>wwe network | Wrestlemania 40 Noche 1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:arial,helvetica,sans-serif;}
+body{background:#141414;color:#fff;}
+header{display:flex;align-items:center;gap:20px;padding:15px 40px;background:#000;}
+header a{color:#e50914;text-decoration:none;font-size:1.4rem;}
+section{padding:40px;}
+h2{color:#e50914;margin-bottom:15px;}
+.descripcion{max-width:900px;color:#ddd;margin-bottom:25px;}
+.evento{display:flex;gap:25px;background-color:#1c1c1c;border-radius:8px;padding:20px;margin-bottom:30px;}
+.evento img{width:180px;border-radius:6px;object-fit:cover;}
+.info{flex:1;display:flex;flex-direction:column;align-items:center;}
+.info h3{margin-bottom:10px;color:#e50914;text-align:center;}
+.info p{font-size:0.95rem;margin-bottom:20px;color:#ddd;text-align:center;}
+.cartelera{font-size:0.9rem;margin-bottom:10px;}
+.cartelera li{margin-left:18px;margin-bottom:4px;}
+.links{margin-bottom:20px;}
+.links a{color:#e50914;text-decoration:none;font-size:0.85rem;margin-right:15px;}
+.links a:hover{text-decoration:underline;}
+.info button{margin-top:10px;background-color:#e50914;border:none;color:#fff;padding:8px 18px;border-radius:4px;cursor:pointer;}
+
+/* video centrado */
+.video{
+    background:#000;
+    border-radius:8px;
+    margin:20px 0;
+    overflow:hidden;
+    max-width:900px;
+    width:100%;
+    height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.video video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="inicio.html">← inicio</a>
+</header>
+
+<section>
+    <h2>Wrestlemania 40 Noche 1</h2>
+    <div class="evento">
+        <img src="PNJ/Wrestlemania 40.jpg">
+        <div class="info">
+            <h3>Wrestlemania 40 Noche 1</h3>
+            <p>La Noche 1 de WrestleMania 40, celebrada el 6 de abril de 2024, destacó por varias luchas clave, incluyendo la sorpresiva victoria de Sami Zayn sobre Gunther para ganar el Campeonato Intercontinental, la caída de Rhea Ripley ante Becky Lynch por el Campeonato Mundial Femenino, y el enfrentamiento principal donde The Rock y Roman Reigns vencieron a Cody Rhodes y Seth Rollins, estableciendo la lucha de la Noche 2, además de la ayuda de jugadores de los Eagles a Rey Mysterio y Andrade en su victoria sobre Santos Escobar y Dominik Mysterio, y la coronación de The Awesome Truth y A-Town Down Under como campeones por parejas en una lucha de escaleras.</p>
+
+            <ul class="cartelera">
+                <li>Roman Reigns y The Rock vs. Cody Rhodes y Seth Rollins</li>
+                <li>Rhea Ripley (c) vs. Becky Lynch, por el Campeonato Mundial Femenino</li>
+                <li>Gunther (c) vs. Sami Zayn, por el Campeonato Intercontinental</li>
+            </ul>
+
+            <div class="links">
+                <a href="https://en.wikipedia.org/wiki/WrestleMania_XL" target="_blank">Wikipedia</a>
+                <a href="https://youtu.be/EYgxNqdJ0oQ?si=QSJytAGCkIUhu0N3" target="_blank">Youtube</a>
+            </div>
+
+            <!-- VIDEO CENTRADO -->
+            <div class="video">
+                <video id="videoPlayer" controls autoplay>
+                    <source id="videoSource" src="Contenido/WRESTLEMANIA 40 NOCHE 1 ESPAÑOL LATINO.mp4" type="video/mp4">
+                    tu navegador no soporta video html5
+                </video>
+            </div>
+
+            <div class="botones">
+                <button onclick="volver()">volver</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function volver(){ window.history.back(); }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>inicio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:arial, helvetica, sans-serif;
+}
+
+body{
+    background:#141414;
+    color:#fff;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#000;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h1{
+    color:#e50914;
+    font-size:1.6rem;
+    letter-spacing:2px;
+}
+
+.header-right{
+    display:flex;
+    gap:15px;
+}
+
+header input{
+    padding:8px 10px;
+    border-radius:4px;
+    border:none;
+    width:220px;
+}
+
+.btn-cerrar{
+    background:transparent;
+    border:1px solid #e50914;
+    color:#e50914;
+    padding:7px 18px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+    padding:15px 40px;
+    background:#111;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+}
+
+section{
+    padding:25px 40px;
+}
+
+section h2{
+    margin-bottom:20px;
+    font-size:1.3rem;
+}
+
+.grid-companias{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+}
+
+.card{
+    position:relative;
+    height:280px;
+    border-radius:8px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:transform .3s;
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    z-index:5;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.9), transparent);
+    opacity:0;
+    transition:.3s;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:15px;
+}
+
+.card:hover .overlay{
+    opacity:1;
+}
+
+.overlay h3{
+    font-size:.95rem;
+    margin-bottom:8px;
+    text-transform:uppercase;
+}
+
+.overlay button{
+    background:#e50914;
+    border:none;
+    color:#fff;
+    padding:6px;
+    border-radius:4px;
+    cursor:pointer;
+    font-size:.85rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>inicio</h1>
+<div class="header-right">
+<input type="text" id="buscador" placeholder="buscar compañía">
+<button class="btn-cerrar" onclick="cerrarSesion()">cerrar sesión</button>
+</div>
+</header>
+
+<nav>
+<a href="#">inicio</a>
+<a href="#">compañías</a>
+<a href="#">eventos</a>
+</nav>
+
+<section>
+<h2>compañías de lucha libre</h2>
+
+
+<div class="grid-companias">
+
+<!-- 1–4 -->
+<div class="card" data-nombre="world wrestling entertainment wwe" onclick="irCompania('wwe')"><img src="PNJ/WWE.png"><div class="overlay"><h3>world wrestling entertainment</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="all elite wrestling aew" onclick="irCompania('aew')"><img src="PNJ/AEW.jpg"><div class="overlay"><h3>all elite wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="consejo mundial de lucha libre cmll" onclick="irCompania('cmll')"><img src="PNJ/CMLL.jpg"><div class="overlay"><h3>consejo mundial de lucha libre</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="lucha libre aaa worldwide aaa" onclick="irCompania('aaa')"><img src="PNJ/AAA.jpg"><div class="overlay"><h3>lucha libre aaa worldwide</h3><button>ver catálogo</button></div></div>
+
+<!-- 5–8 -->
+<div class="card" data-nombre="ring of honor roh" onclick="irCompania('roh')"><img src="PNJ/ROH.png"><div class="overlay"><h3>ring of honor</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="major league wrestling mlw" onclick="irCompania('mlw')"><img src="PNJ/MLW.jpg"><div class="overlay"><h3>major league wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="new japan pro wrestling njpw" onclick="irCompania('njpw')"><img src="PNJ/NJPW.png"><div class="overlay"><h3>new japan pro-wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="all japan pro wrestling ajpw" onclick="irCompania('ajpw')"><img src="PNJ/AJPW.png"><div class="overlay"><h3>all japan pro wrestling</h3><button>ver catálogo</button></div></div>
+
+<!-- 9–12 -->
+<div class="card" data-nombre="pro wrestling noah noah" onclick="irCompania('noah')"><img src="PNJ/NOAH.png"><div class="overlay"><h3>pro wrestling noah</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="stardom" onclick="irCompania('stardom')"><img src="PNJ/STARDOM.png"><div class="overlay"><h3>stardom</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="dragon gate dragongate" onclick="irCompania('dragongate')"><img src="PNJ/D.G..png"><div class="overlay"><h3>dragon gate</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="ddt pro wrestling ddt" onclick="irCompania('ddt')"><img src="PNJ/DDT.png"><div class="overlay"><h3>ddt pro-wrestling</h3><button>ver catálogo</button></div></div>
+
+<!-- 13–16 -->
+<div class="card" data-nombre="big japan pro wrestling bjw" onclick="irCompania('bjw')"><img src="PNJ/BJPW.png"><div class="overlay"><h3>big japan pro wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="ice ribbon" onclick="irCompania('iceribbon')"><img src="PNJ/IPW.png"><div class="overlay"><h3>ice ribbon</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="sendai girls" onclick="irCompania('sendai')"><img src="PNJ/SGPW.jpg"><div class="overlay"><h3>sendai girls</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="national wrestling alliance nwa" onclick="irCompania('nwa')"><img src="PNJ/NWA.png"><div class="overlay"><h3>national wrestling alliance</h3><button>ver catálogo</button></div></div>
+
+<!-- 17–20 -->
+<div class="card" data-nombre="impact wrestling tna" onclick="irCompania('impact')"><img src="PNJ/TNA.jpg"><div class="overlay"><h3>impact wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="pro wrestling guerrilla pwg" onclick="irCompania('pwgw')"><img src="PNJ/PWG.png"><div class="overlay"><h3>pro wrestling guerrilla</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="combat zone wrestling czw" onclick="irCompania('czw')"><img src="PNJ/CZW.jpg"><div class="overlay"><h3>combat zone wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="game changer wrestling gcw" onclick="irCompania('gcw')"><img src="PNJ/GCW.png"><div class="overlay"><h3>game changer wrestling</h3><button>ver catálogo</button></div></div>
+
+<!-- 21–24 -->
+<div class="card" data-nombre="beyond wrestling" onclick="irCompania('beyond')"><img src="PNJ/BCW.png"><div class="overlay"><h3>beyond wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="all american wrestling aaw" onclick="irCompania('aaw')"><img src="PNJ/AAW.jpg"><div class="overlay"><h3>all american wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="absolute intense wrestling aiw" onclick="irCompania('aiw')"><img src="PNJ/AIW.png"><div class="overlay"><h3>absolute intense wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="ohio valley wrestling ovw" onclick="irCompania('ovw')"><img src="PNJ/OVW.jpg"><div class="overlay"><h3>ohio valley wrestling</h3><button>ver catálogo</button></div></div>
+
+<!-- 25–28 -->
+<div class="card" data-nombre="house of hardcore hoh" onclick="irCompania('hof')"><img src="PNJ/HOH.jpg"><div class="overlay"><h3>house of hardcore</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="women of wrestling wow" onclick="irCompania('wow')"><img src="PNJ/WOW.jpg"><div class="overlay"><h3>women of wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="shimmer women athletes shimmer" onclick="irCompania('shimmer')"><img src="PNJ/SWA.png"><div class="overlay"><h3>shimmer women athletes</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="revolution pro wrestling revpro" onclick="irCompania('revpro')"><img src="PNJ/RPW.jpg"><div class="overlay"><h3>revolution pro wrestling</h3><button>ver catálogo</button></div></div>
+
+<!-- 29–32 -->
+<div class="card" data-nombre="progress wrestling progress" onclick="irCompania('progress')"><img src="PNJ/PW.png"><div class="overlay"><h3>progress wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="pro wrestling eve eve" onclick="irCompania('eve')"><img src="PNJ/PWE.png"><div class="overlay"><h3>pro-wrestling eve</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="over the top wrestling ott" onclick="irCompania('ott')"><img src="PNJ/OTTRW.jpg"><div class="overlay"><h3>over the top wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="westside x-treme wrestling wxw" onclick="irCompania('wxw')"><img src="PNJ/WXW.jpg"><div class="overlay"><h3>wxw</h3><button>ver catálogo</button></div></div>
+
+<!-- 33–36 -->
+<div class="card" data-nombre="wrestling deutschland" onclick="irCompania('wd')"><img src="PNJ/GWF.png"><div class="overlay"><h3>wrestling deutschland</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="international wrestling revolution group iwrg" onclick="irCompania('iwrg')"><img src="PNJ/IWRG.png"><div class="overlay"><h3>iwrg</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="el crash lucha libre" onclick="irCompania('elcrash')"><img src="PNJ/CRASH.jpg"><div class="overlay"><h3>el crash</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="zona 23" onclick="irCompania('zona23')"><img src="PNJ/Z23.jpg"><div class="overlay"><h3>zona 23</h3><button>ver catálogo</button></div></div>
+
+<!-- 37–40 -->
+<div class="card" data-nombre="the crash lucha libre" onclick="irCompania('thecrash')"><img src="PNJ/CRASH.jpg"><div class="overlay"><h3>the crash</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="future stars of wrestling fsw" onclick="irCompania('fsw')"><img src="PNJ/FSW.jpg"><div class="overlay"><h3>future stars of wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="lucha va voom" onclick="irCompania('lvv')"><img src="PNJ/LVV.jpg"><div class="overlay"><h3>lucha va voom</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="warrior wrestling" onclick="irCompania('warrior')"><img src="PNJ/WW.jpg"><div class="overlay"><h3>warrior wrestling</h3><button>ver catálogo</button></div></div>
+
+<!-- 41–44 -->
+<div class="card" data-nombre="defy wrestling" onclick="irCompania('defy')"><img src="PNJ/DEFY.png"><div class="overlay"><h3>defy wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="prestige wrestling" onclick="irCompania('prestige')"><img src="PNJ/PW.png"><div class="overlay"><h3>prestige wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="black label pro blp" onclick="irCompania('blp')"><img src="PNJ/BLP.png"><div class="overlay"><h3>black label pro</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="australian wrestling league awl" onclick="irCompania('awl')"><img src="PNJ/AWL.jpg"><div class="overlay"><h3>australian wrestling league</h3><button>ver catálogo</button></div></div>
+
+<!-- 45–48 -->
+<div class="card" data-nombre="melbourne city wrestling mcw" onclick="irCompania('mcw')"><img src="PNJ/MCW.png"><div class="overlay"><h3>melbourne city wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="world series wrestling wsw" onclick="irCompania('wsw')"><img src="PNJ/WSW.png"><div class="overlay"><h3>world series wrestling</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="lucha libre boom" onclick="irCompania('boom')"><img src="PNJ/LLB.jpg"><div class="overlay"><h3>lucha libre boom</h3><button>ver catálogo</button></div></div>
+<div class="card" data-nombre="kaiju big battel" onclick="irCompania('kaiju')"><img src="PNJ/KBB.jpg"><div class="overlay"><h3>kaiju big battel</h3><button>ver catálogo</button></div></div>
+
+</div>
+</section>
+
+<script>
+function irCompania(compania){
+    window.location.href = compania + ".html";
+}
+
+function cerrarSesion(){
+    window.location.href = "registro.html";
+}
+
+const buscador = document.getElementById("buscador");
+const cards = document.querySelectorAll(".card");
+
+buscador.addEventListener("input", () => {
+    const texto = buscador.value.toLowerCase().trim();
+
+    cards.forEach(card => {
+        card.style.display = card.dataset.nombre.includes(texto) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

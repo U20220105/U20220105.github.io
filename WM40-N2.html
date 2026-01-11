@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>wwe network | Wrestlemania 40 Noche 1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:arial,helvetica,sans-serif;}
+body{background:#141414;color:#fff;}
+header{display:flex;align-items:center;gap:20px;padding:15px 40px;background:#000;}
+header a{color:#e50914;text-decoration:none;font-size:1.4rem;}
+section{padding:40px;}
+h2{color:#e50914;margin-bottom:15px;}
+.descripcion{max-width:900px;color:#ddd;margin-bottom:25px;}
+.evento{display:flex;gap:25px;background-color:#1c1c1c;border-radius:8px;padding:20px;margin-bottom:30px;}
+.evento img{width:180px;border-radius:6px;object-fit:cover;}
+.info{flex:1;display:flex;flex-direction:column;align-items:center;}
+.info h3{margin-bottom:10px;color:#e50914;text-align:center;}
+.info p{font-size:0.95rem;margin-bottom:20px;color:#ddd;text-align:center;}
+.cartelera{font-size:0.9rem;margin-bottom:10px;}
+.cartelera li{margin-left:18px;margin-bottom:4px;}
+.links{margin-bottom:20px;}
+.links a{color:#e50914;text-decoration:none;font-size:0.85rem;margin-right:15px;}
+.links a:hover{text-decoration:underline;}
+.info button{margin-top:10px;background-color:#e50914;border:none;color:#fff;padding:8px 18px;border-radius:4px;cursor:pointer;}
+
+/* video centrado */
+.video{
+    background:#000;
+    border-radius:8px;
+    margin:20px 0;
+    overflow:hidden;
+    max-width:900px;
+    width:100%;
+    height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.video video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="inicio.html">← inicio</a>
+</header>
+
+<section>
+    <h2>Wrestlemania 40 Noche 1</h2>
+    <div class="evento">
+        <img src="PNJ/Wrestlemania 40.jpg">
+        <div class="info">
+            <h3>Wrestlemania 40 Noche 2</h3>
+            <p>La Noche 2 de WrestleMania 40 culminó con Cody Rhodes derrotando a Roman Reigns en un combate de "Bloodline Rules" para ganar el Campeonato Universal Indiscutible, terminando el reinado de Reigns; además, Bayley ganó el Campeonato Femenino de WWE, Logan Paul retuvo el título de EE. UU. y Damian Priest canjeó su maletín Money in the Bank para coronarse Campeón Mundial Peso Pesado tras la victoria inicial de Drew McIntyre sobre Seth Rollins. </p>
+
+            <ul class="cartelera">
+                <li>Seth Rollins vs Drew Mcintyre</li>
+                <li>Iyo Sky vs Bayley</li>
+                <li>LA Knight vs AJ Styles</li>
+            </ul>
+
+            <div class="links">
+                <a href="https://en.wikipedia.org/wiki/WrestleMania_XL#:~:text=En%20el%20evento%20principal%20de%20la%20Noche%202%2C%20Cody%20Rhodes,este%20%C3%BAltimo%20en%201316%20d%C3%ADas.&text=%E2%80%8B%E2%80%8BEn%20otros%20combates,Parejas%20de%20la%20WWE%20%2C%20respectivamente." target="_blank">wikipedia</a>
+                <a href="https://youtu.be/cL0BYmzDR7A?si=VjmTV3Yn5v4ZLezX" target="_blank">Youtube</a>
+            </div>
+
+            <!-- VIDEO CENTRADO -->
+            <div class="video">
+                <video id="videoPlayer" controls autoplay>
+                    <source id="videoSource" src="Contenido/WRESTLEMANIA 40 NOCHE 2 ESPAÑOL LATINO.mp4" type="video/mp4">
+                    tu navegador no soporta video html5
+                </video>
+            </div>
+
+            <div class="botones">
+                <button onclick="volver()">volver</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function volver(){ window.history.back(); }
+</script>
+
+</body>
+</html>
